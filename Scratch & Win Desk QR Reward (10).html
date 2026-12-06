@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scratch & Win — Instant Store Discount</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F8F9FA;
+      --crimson-dark: #7A1216;
+      --crimson-mid: #A61217;
+      --crimson-bright: #D9232E;
+      --gold-light: #FDF3DC;
+      --gold-foil-1: #E6C35C;
+      --gold-foil-2: #D4AF37;
+      --gold-foil-3: #C59B27;
+      --gold-text: #5C4308;
+      --text-main: #18181B;
+      --text-muted: #71717A;
+      --green-pill-bg: #E6F4EA;
+      --green-pill-text: #137333;
+      --card-cream: #FFFDF7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #E5E7EB;
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    /* Mobile-First Centered Frame */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Top Bar Controls */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      z-index: 5;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #FFFFFF;
+      color: #3F3F46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .owner-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #FFFFFF;
+      color: #52525B;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: all 0.15s ease;
+    }
+
+    .owner-pill-btn:hover {
+      background: #F4F4F5;
+    }
+
+    /* Background Screen: Stamp Collected View (Matching Reference) */
+    .stamp-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 28px 100px;
+      text-align: center;
+    }
+
+    .stamp-badge-outer {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--crimson-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(122, 18, 22, 0.25);
+      margin-bottom: 24px;
+      position: relative;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .stamp-badge-inner {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stamp-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .stamp-subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      color: #6B7280;
+      margin-bottom: 24px;
+    }
+
+    .added-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-pill-bg);
+      color: var(--green-pill-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 32px;
+    }
+
+    .reopen-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #E5C158, #C59B27);
+      color: #3D2B03;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(197, 155, 39, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .reopen-card-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Business page: social buttons */
+    .biz-initials {
+      color: #FFFFFF;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .social-list {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      height: 60px;
+      padding: 0 16px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 18px;
+      background: #FFFFFF;
+      color: #111827;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .social-btn:active {
+      transform: scale(0.98);
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-label {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* Dimmed Backdrop */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 20;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Bottom Sheet Modal (Matching Reference) */
+    .bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 20px 28px;
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.18);
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bottom-sheet.open {
+      transform: translateY(0);
+    }
+
+    /* Modal Header */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .sheet-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sparkle-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--gold-light);
+      color: #C58F18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .sheet-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6B7280;
+      margin-top: 2px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Scratch Card Container */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.48 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #FDF6E4 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+    }
+
+    /* Prize Layer Underneath */
+    .prize-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .starburst-badge {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .starburst-badge.celebrate {
+      animation: badgeBounce 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .starburst-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(217, 35, 46, 0.28));
+    }
+
+    .discount-value-text {
+      position: relative;
+      z-index: 2;
+      color: #FFFFFF;
+      font-weight: 800;
+      line-height: 1.02;
+      text-align: center;
+    }
+
+    .discount-value-text .pct {
+      display: block;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+    }
+
+    .discount-value-text .off {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .you-won-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #C58F18;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .prize-headline {
+      font-size: 15px;
+      font-weight: 700;
+      color: #18181B;
+      line-height: 1.3;
+      max-width: 280px;
+    }
+
+    .voucher-chip {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px dashed rgba(180, 130, 20, 0.45);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6B4E0B;
+      letter-spacing: 0.05em;
+    }
+
+    /* Interactive Gold Foil Canvas */
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+
+    #scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    #scratchCanvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animated Hand Pointer Overlay on Unscratched Card */
+    .hand-hint {
+      position: absolute;
+      right: 22%;
+      bottom: 15%;
+      z-index: 3;
+      pointer-events: none;
+      color: #5C4308;
+      filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.45));
+      animation: handScratchGesture 1.8s ease-in-out infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    .hand-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Confetti Overlay Canvas */
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Footer States */
+    .sheet-footer {
+      text-align: center;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pre-reveal-footer .primary-hint {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3F3F46;
+      margin-bottom: 6px;
+    }
+
+    .pre-reveal-footer .secondary-hint {
+      font-size: 12.5px;
+      color: #8E8E93;
+      line-height: 1.45;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    .post-reveal-footer {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .post-reveal-footer.visible {
+      display: flex;
+    }
+
+    .counter-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #4B5563;
+      margin-bottom: 14px;
+    }
+
+    .green-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+      flex-shrink: 0;
+    }
+
+    .claim-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(153, 27, 27, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .claim-btn:active {
+      transform: scale(0.98);
+    }
+
+    .claim-btn.redeemed-state {
+      background: linear-gradient(135deg, #15803D 0%, #166534 100%);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.25);
+    }
+
+    .claim-later-link {
+      margin-top: 13px;
+      background: none;
+      border: none;
+      color: #991B1B;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Staff Verification & Desk QR Dialogs */
+    .dialog-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .dialog-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .dialog-card {
+      width: 100%;
+      max-width: 360px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .dialog-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .dialog-desc {
+      font-size: 13.5px;
+      color: #6B7280;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .staff-ticket {
+      background: #FFFDF7;
+      border: 1.5px dashed #D4AF37;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .staff-ticket .big-discount {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--crimson-bright);
+      line-height: 1.1;
+    }
+
+    .staff-ticket .code-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+      margin-top: 6px;
+    }
+
+    .staff-ticket .time-line {
+      font-size: 11.5px;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .qr-preview-box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .qr-preview-box img {
+      width: 164px;
+      height: 164px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 8px;
+      border: 1px solid #E5E7EB;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1.4;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--crimson-dark);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #18181B;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes badgeBounce {
+      0% { transform: scale(0.75); }
+      45% { transform: scale(1.18); }
+      75% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes handScratchGesture {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg) scale(1); }
+      35% { transform: translate(-24px, -14px) rotate(-16deg) scale(0.94); }
+      70% { transform: translate(10px, -8px) rotate(-4deg) scale(0.96); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* 2-minute session countdown */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #FFFFFF;
+      color: #52525B;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill b {
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .timer-pill.low {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #B91C1C;
+    }
+
+    .timer-pill.low b {
+      color: #B91C1C;
+    }
+
+    /* Redeemed + review */
+    .btn-full {
+      width: 100%;
+      flex: none;
+      height: 48px;
+      font-size: 15px;
+    }
+
+    .redeemed-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green-pill-bg);
+      color: var(--green-pill-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      color: #D1D5DB;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn:active {
+      transform: scale(0.88);
+    }
+
+    .star-btn.active {
+      color: #F5B301;
+    }
+
+    .review-textarea {
+      width: 100%;
+      min-height: 72px;
+      resize: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+
+    /* WhatsApp OTP step */
+    .wa-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: #25D366;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .otp-input {
+      text-align: center;
+      font-size: 28px !important;
+      font-weight: 800;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Register form: big, clean, easy to tap */
+    #leadForm.dialog-card {
+      max-width: 400px;
+      padding: 30px 24px 22px;
+      border-radius: 28px;
+    }
+
+    #leadForm .lead-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    #leadForm .dialog-title {
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    #leadForm .dialog-desc {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    #leadForm .input-group {
+      margin-bottom: 18px;
+    }
+
+    #leadForm .input-group label {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    #leadForm .input-group input {
+      height: 58px;
+      padding: 0 16px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      background: #F9FAFB;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #leadForm .input-group input::placeholder {
+      color: #A1A1AA;
+      font-weight: 500;
+    }
+
+    #leadForm .input-group input:focus {
+      border-color: var(--crimson-mid);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(166, 18, 23, 0.10);
+    }
+
+    #leadForm .input-group input.invalid {
+      border-color: #DC2626;
+      background: #FEF2F2;
+    }
+
+    #leadForm .field-error {
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    #leadForm .privacy-note {
+      font-size: 13.5px;
+      margin: 4px 0 20px;
+    }
+
+    #leadForm .wa-btn {
+      height: 58px;
+      font-size: 16px;
+      border-radius: 16px;
+    }
+
+    /* Main button full width on top, secondary action as a plain link below */
+    #leadForm .btn-row {
+      flex-direction: column-reverse;
+      gap: 6px;
+    }
+
+    #leadForm .btn-primary {
+      flex: none;
+      width: 100%;
+      height: 58px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(122, 18, 22, 0.25);
+    }
+
+    #leadForm .btn-secondary {
+      flex: none;
+      width: 100%;
+      height: 48px;
+      border: none;
+      background: transparent;
+      color: #6B7280;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* Lead capture (name & number before scratching) */
+    .lead-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--gold-light);
+      color: #C58F18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .input-group input.invalid {
+      border-color: #DC2626;
+      background: #FEF2F2;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 11.5px;
+      color: #DC2626;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .privacy-note {
+      font-size: 11.5px;
+      color: #8E8E93;
+      margin: 2px 0 16px;
+      line-height: 1.4;
+    }
+
+    .customer-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast">Copied to clipboard</div>
+
+    <!-- Confetti Particle Layer -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="timer-pill" id="timerPill" title="Card resets automatically">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <polyline points="12 7 12 12 15 14"/>
+        </svg>
+        <span>Resets in <b id="timerText">2:00</b></span>
+      </div>
+
+    </header>
+
+    <!-- Background Screen: Business page -->
+    <main class="stamp-screen">
+      <div class="stamp-badge-outer">
+        <div class="stamp-badge-inner">
+          <span class="biz-initials">SU</span>
+        </div>
+      </div>
+
+      <h1 class="stamp-title store-name-label">STANDAR UNIFORM</h1>
+      <p class="stamp-subtitle">Follow us &amp; stay in touch</p>
+
+      <div class="social-list">
+        <button class="social-btn" id="socialInstagram" type="button">
+          <span class="social-icon" style="background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="#fff"/></svg>
+          </span>
+          <span class="social-label">Instagram</span>
+        </button>
+
+        <button class="social-btn" id="socialTiktok" type="button">
+          <span class="social-icon" style="background:#111111;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.73 5.7 3.15 0 5.7-2.55 5.7-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          </span>
+          <span class="social-label">TikTok</span>
+        </button>
+
+        <button class="social-btn" id="socialWhatsapp" type="button">
+          <span class="social-icon" style="background:#25D366;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          </span>
+          <span class="social-label">WhatsApp</span>
+        </button>
+      </div>
+
+      <button class="reopen-card-btn" id="reopenSheetBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7-4.9-3.6-4.9 3.6 1.9-5.7-5-3.6 6.1-1.9L12 3z"/>
+        </svg>
+        <span id="reopenBtnText">Open Scratch &amp; Win Card</span>
+      </button>
+    </main>
+
+    <!-- Dimmed Backdrop -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <!-- Bottom-Sheet Modal: Scratch & Win -->
+    <section class="bottom-sheet" id="scratchSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-header">
+        <div class="sheet-header-left">
+          <div class="sparkle-icon-box">
+            <!-- Sparkles Icon matching screenshot -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 2L11.8 7.2L17 9L11.8 10.8L10 16L8.2 10.8L3 9L8.2 7.2L10 2Z" />
+              <path d="M18.5 13L19.4 15.6L22 16.5L19.4 17.4L18.5 20L17.6 17.4L15 16.5L17.6 15.6L18.5 13Z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="sheet-title" id="sheetTitle">Scratch &amp; win</h2>
+            <p class="sheet-subtitle">At <span class="store-name-label">STANDAR UNIFORM</span></p>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="icon-circle-btn" id="closeSheetBtn" title="Close card" aria-label="Close card">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scratch Card Area -->
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <!-- Underlying Prize Reveal -->
+        <div class="prize-layer">
+          <div class="starburst-badge" id="starburstBadge">
+            <!-- 24-point Scalloped Starburst Seal -->
+            <svg class="starburst-svg" viewBox="0 0 100 100">
+              <path fill="#D9232E" d="M50 2 L56 9 L64 4 L68 12 L77 10 L78 19 L87 20 L85 29 L94 33 L89 41 L96 47 L89 54 L94 62 L85 66 L87 75 L78 76 L77 85 L68 83 L64 91 L56 86 L50 93 L44 86 L36 91 L32 83 L23 85 L22 76 L13 75 L15 66 L6 62 L11 54 L4 47 L11 41 L6 33 L15 29 L13 20 L22 19 L23 10 L32 12 L36 4 L44 9 Z"/>
+              <circle cx="50" cy="47.5" r="35" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+            </svg>
+            <div class="discount-value-text">
+              <span class="pct" id="discountPercentText">22%</span>
+              <span class="off">OFF</span>
+            </div>
+          </div>
+
+          <div class="you-won-label">YOU WON</div>
+          <div class="prize-headline" id="prizeHeadline">Instant 22% off your order today!</div>
+          <div class="voucher-chip" id="voucherCodeDisplay">CODE: WIN-22-849</div>
+        </div>
+
+        <!-- Gold Foil Scratch Canvas -->
+        <canvas id="scratchCanvas"></canvas>
+
+        <!-- Animated Finger Gesture Prompt -->
+        <div class="hand-hint" id="handHint">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Footer: Changes cleanly from Instruction to Claim Action -->
+      <div class="sheet-footer">
+        <!-- Pre-Reveal State -->
+        <div class="pre-reveal-footer" id="preRevealFooter">
+          <p class="primary-hint">Scratch the card to reveal your prize</p>
+          <p class="secondary-hint">Not now? Close it — it stays unscratched and you can come back to it.</p>
+        </div>
+
+        <!-- Post-Reveal State (Matching Screenshot 3) -->
+        <div class="post-reveal-footer" id="postRevealFooter">
+          <div class="counter-status">
+            <span class="green-dot"></span>
+            <span>Claim it at the counter — the staff confirm it on their side.</span>
+          </div>
+
+          <button class="claim-btn" id="claimPrizeBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span id="claimBtnLabel">Review us</span>
+          </button>
+
+          <button class="claim-later-link" id="claimLaterBtn">Not at the shop? Claim it later</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Capture Dialog: shown on first touch of the scratch card -->
+    <div class="dialog-overlay" id="leadDialog">
+      <form class="dialog-card" id="leadForm" novalidate>
+        <div class="lead-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <!-- Step 1: name & number -->
+        <div id="leadStep1">
+          <h3 class="dialog-title">Before you scratch</h3>
+          <p class="dialog-desc">Enter your name and mobile number to win your prize.</p>
+
+          <div class="input-group">
+            <label for="leadName">Your Name</label>
+            <input type="text" id="leadName" placeholder="Your full name" maxlength="40" autocomplete="name" />
+            <div class="field-error" id="leadNameErr">Please enter your name.</div>
+          </div>
+
+          <div class="input-group">
+            <label for="leadPhone">Mobile Number</label>
+            <input type="tel" id="leadPhone" placeholder="05X XXX XXXX" maxlength="12" inputmode="numeric" autocomplete="tel" />
+            <div class="field-error" id="leadPhoneErr">Enter a valid Saudi mobile number (05X XXX XXXX).</div>
+          </div>
+
+          <p class="privacy-note">Your details are only used for this reward.</p>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="leadCancelBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 2: WhatsApp request sent, enter the code our team replies with -->
+        <div id="leadStep2" style="display:none;">
+          <h3 class="dialog-title">Verify on WhatsApp</h3>
+          <p class="dialog-desc">WhatsApp opens with your request ready. Press <strong>send</strong>. Our team replies with a 4-digit code. Enter it below.</p>
+
+          <button type="button" class="wa-btn" id="otpWaBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <span>WhatsApp didn't open? Tap here</span>
+          </button>
+
+          <div class="input-group">
+            <label for="otpInput">Enter the 4-digit code</label>
+            <input type="text" id="otpInput" class="otp-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="one-time-code" />
+            <div class="field-error" id="otpErr">Wrong or expired code. Ask our team for the current code.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="otpBackBtn">Back</button>
+            <button type="submit" class="btn-primary">Verify &amp; Scratch</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Staff Confirmation Dialog -->
+    <div class="dialog-overlay" id="staffDialog">
+      <div class="dialog-card">
+        <!-- View 1: Review (stars) -->
+        <div id="reviewView" style="display:none;">
+          <div class="redeemed-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3 class="dialog-title">Review us</h3>
+          <p class="dialog-desc">How was your experience at <strong class="store-name-label">STANDAR UNIFORM</strong>?</p>
+
+          <div class="star-row" id="starRow">
+            <button type="button" class="star-btn" data-v="1" aria-label="1 star"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn" data-v="2" aria-label="2 stars"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn" data-v="3" aria-label="3 stars"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn" data-v="4" aria-label="4 stars"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn" data-v="5" aria-label="5 stars"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+          </div>
+
+          <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:4px;">Tell others about your experience</div>
+          <div style="font-size:11.5px;color:#8E8E93;margin-bottom:10px;">Tap a star to continue</div>
+
+          <!-- Shown only for 1-3 stars: WhatsApp opens after Submit -->
+          <div id="lowRatingBox" style="display:none;">
+            <textarea class="review-textarea" id="reviewComment" placeholder="Tell us what went wrong" maxlength="300"></textarea>
+            <button class="btn-primary btn-full" id="submitReviewBtn">Submit &amp; Send to WhatsApp</button>
+          </div>
+          <button class="claim-later-link" id="skipReviewBtn">Skip</button>
+        </div>
+
+        <!-- View 2: Thank you -->
+        <div id="thanksView" style="display:none;">
+          <div class="redeemed-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 class="dialog-title" id="thanksTitle">Thank you!</h3>
+          <p class="dialog-desc" id="thanksText" style="margin-bottom:0;">Your review helps us serve you better. See you again soon.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // ==========================================
+      // 1. STATE & PERSISTENCE (20% - 25% RANDOM)
+      // ==========================================
+      const STORAGE_KEY = 'scratch_win_reward_v1';
+      const SESSION_MS = 2 * 60 * 1000; // each scan lasts 2 minutes
+      const GOOGLE_REVIEW_URL = 'https://g.page/r/CZbRLXffHgIkEBI/review';
+      const WHATSAPP_NUMBER = '966538021558';
+
+      // Business page links. Paste your full page links between the quotes.
+      const INSTAGRAM_URL = ''; // e.g. 'https://www.instagram.com/yourpage'
+      const TIKTOK_URL = '';    // e.g. 'https://www.tiktok.com/@yourpage'
+
+      // WhatsApp OTP rule: OTP = (24-hour time as HHMM) + OTP_OFFSET
+      // Example: 12:40 -> 1240 + 378 = 1618. Staff read the current code on the Desk QR screen and reply it on WhatsApp.
+      const OTP_OFFSET = 378;
+      const OTP_TIMEZONE = 'Asia/Riyadh';
+      const OTP_VALID_MINUTES = 2;  // also accept the codes of the 2 minutes before now
+      const OTP_AHEAD_MINUTES = 1;  // and 1 minute ahead (phone clocks can differ a little)
+      
+      function generateNewReward() {
+        // Random integer between 20 and 25 inclusive
+        const discount = Math.floor(Math.random() * 6) + 20;
+        const randomSuffix = Math.floor(100 + Math.random() * 900);
+        return {
+          discount,
+          code: `WIN-${discount}-${randomSuffix}`,
+          revealed: false,
+          redeemed: false,
+          redeemedAt: null,
+          lead: null,
+          review: null,
+          startedAt: null, // set on the first scratch
+          createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.discount >= 20 && parsed.discount <= 25 &&
+                (!parsed.startedAt || (Date.now() - parsed.startedAt) < SESSION_MS)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        const fresh = generateNewReward();
+        saveState(fresh);
+        return fresh;
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let rewardState = loadState();
+      const storeName = 'STANDAR UNIFORM';
+      let soundEnabled = true;
+
+
+      // ==========================================
+      // 2. DOM REFERENCES
+      // ==========================================
+      const sheet = document.getElementById('scratchSheet');
+      const backdrop = document.getElementById('modalBackdrop');
+      const scratchWrapper = document.getElementById('scratchWrapper');
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const handHint = document.getElementById('handHint');
+      const starburstBadge = document.getElementById('starburstBadge');
+
+      const discountPercentText = document.getElementById('discountPercentText');
+      const prizeHeadline = document.getElementById('prizeHeadline');
+      const voucherCodeDisplay = document.getElementById('voucherCodeDisplay');
+
+      const preRevealFooter = document.getElementById('preRevealFooter');
+      const postRevealFooter = document.getElementById('postRevealFooter');
+      const claimPrizeBtn = document.getElementById('claimPrizeBtn');
+      const claimBtnLabel = document.getElementById('claimBtnLabel');
+      const reopenBtnText = document.getElementById('reopenBtnText');
+
+      // ==========================================
+      // 3. WEB AUDIO SYNTHESIZER (NO EXTERNAL FILES)
+      // ==========================================
+      let audioCtx = null;
+      let lastScratchSoundTime = 0;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playScratchSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        if (now - lastScratchSoundTime < 0.065) return;
+        lastScratchSoundTime = now;
+
+        // Subtle metallic foil brush sound using filtered white noise
+        const bufferSize = ac.sampleRate * 0.05;
+        const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+        }
+
+        const noise = ac.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 2800 + Math.random() * 900;
+        filter.Q.value = 2.5;
+
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        noise.start(now);
+      }
+
+      function playWinChime() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.46);
+        });
+      }
+
+      // ==========================================
+      // 4. RENDER STORE & REWARD DETAILS
+      // ==========================================
+      function updateStoreLabels() {
+        document.querySelectorAll('.store-name-label').forEach(el => {
+          el.textContent = storeName;
+        });
+      }
+
+      function syncRewardUI() {
+        discountPercentText.textContent = `${rewardState.discount}%`;
+        prizeHeadline.textContent = `Get ${rewardState.discount}% off your total bill today!`;
+        voucherCodeDisplay.textContent = `CODE: ${rewardState.code}`;
+
+        if (rewardState.revealed) {
+          canvas.classList.add('revealed');
+          handHint.classList.add('hidden');
+          preRevealFooter.style.display = 'none';
+          postRevealFooter.classList.add('visible');
+          reopenBtnText.textContent = `View Your ${rewardState.discount}% OFF Reward`;
+        } else {
+          canvas.classList.remove('revealed');
+          handHint.classList.remove('hidden');
+          preRevealFooter.style.display = 'block';
+          postRevealFooter.classList.remove('visible');
+          reopenBtnText.textContent = 'Open Scratch & Win Card';
+        }
+
+        claimPrizeBtn.classList.toggle('redeemed-state', !!rewardState.review);
+        claimBtnLabel.textContent = rewardState.review ? 'Reviewed ✓' : 'Review us';
+      }
+
+      // ==========================================
+      // 5. GOLD FOIL CANVAS DRAWING & SCRATCHING
+      // ==========================================
+      let isDrawing = false;
+      let lastPoint = null;
+      let scratchCheckCounter = 0;
+
+      function drawFourPointSparkle(context, cx, cy, size, alpha) {
+        context.save();
+        context.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        context.beginPath();
+        context.moveTo(cx, cy - size);
+        context.quadraticCurveTo(cx, cy, cx + size, cy);
+        context.quadraticCurveTo(cx, cy, cx, cy + size);
+        context.quadraticCurveTo(cx, cy, cx - size, cy);
+        context.quadraticCurveTo(cx, cy, cx, cy - size);
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
+
+      function initFoilCanvas() {
+        const rect = scratchWrapper.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Rich Metallic Gold Gradient Base
+        const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+        baseGrad.addColorStop(0, '#E3C059');
+        baseGrad.addColorStop(0.35, '#D4AF37');
+        baseGrad.addColorStop(0.7, '#E9C864');
+        baseGrad.addColorStop(1, '#C59B27');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Diagonal Shimmer Stripes (matching reference screenshot)
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 248, 220, 0.14)';
+        const stripeWidth = 24;
+        for (let i = -h; i < w + h; i += stripeWidth * 2.1) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + stripeWidth, 0);
+          ctx.lineTo(i + stripeWidth - h * 0.75, h);
+          ctx.lineTo(i - h * 0.75, h);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Subtle Metallic Grain Speckles
+        for (let i = 0; i < 240; i++) {
+          const sx = Math.random() * w;
+          const sy = Math.random() * h;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(120,85,10,0.12)';
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+
+        // Decorative White Sparkles (matching reference positions)
+        drawFourPointSparkle(ctx, w * 0.12, h * 0.22, 10, 0.85);
+        drawFourPointSparkle(ctx, w * 0.80, h * 0.16, 6, 0.65);
+        drawFourPointSparkle(ctx, w * 0.88, h * 0.76, 12, 0.9);
+
+        // Centered Bold Typography ("SCRATCH HERE" / "with your finger")
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.fillStyle = '#4A3505';
+        ctx.font = '800 19px Inter, -apple-system, sans-serif';
+        ctx.fillText('SCRATCH HERE', w / 2, h * 0.44);
+
+        ctx.fillStyle = 'rgba(74, 53, 5, 0.85)';
+        ctx.font = '600 13px Inter, -apple-system, sans-serif';
+        ctx.fillText('with your finger', w / 2, h * 0.56);
+      }
+
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratchAt(pos) {
+        if (rewardState.revealed) return;
+        // The 2-minute timer starts with the first scratch
+        if (!rewardState.startedAt) {
+          rewardState.startedAt = Date.now();
+          saveState(rewardState);
+          tickTimer();
+        }
+        handHint.classList.add('hidden');
+        playScratchSound();
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 44;
+
+        ctx.beginPath();
+        if (lastPoint) {
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+          ctx.lineTo(pos.x, pos.y);
+        } else {
+          ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        }
+        ctx.stroke();
+        lastPoint = pos;
+
+        scratchCheckCounter++;
+        if (scratchCheckCounter % 6 === 0) {
+          checkScratchCompletion();
+        }
+      }
+
+      function checkScratchCompletion() {
+        if (rewardState.revealed) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const imgData = ctx.getImageData(0, 0, w, h).data;
+
+        let transparentPixels = 0;
+        const step = 32; // Sample every 8th pixel for instant mobile performance
+        let sampled = 0;
+
+        for (let i = 3; i < imgData.length; i += step) {
+          sampled++;
+          if (imgData[i] < 128) transparentPixels++;
+        }
+
+        const ratio = transparentPixels / sampled;
+        if (ratio >= 0.42) {
+          triggerPrizeReveal();
+        }
+      }
+
+      function triggerPrizeReveal() {
+        if (rewardState.revealed) return;
+        rewardState.revealed = true;
+        saveState(rewardState);
+        syncRewardUI();
+
+        // Celebratory Animations & Sound
+        starburstBadge.classList.remove('celebrate');
+        void starburstBadge.offsetWidth;
+        starburstBadge.classList.add('celebrate');
+
+        playWinChime();
+        launchConfetti();
+        if (navigator.vibrate) {
+          navigator.vibrate([40, 30, 80]);
+        }
+      }
+
+      // Pointer / Touch Listeners
+      // Lead capture gate: ask for name & number on first touch
+      const leadDialog = document.getElementById('leadDialog');
+      const leadForm = document.getElementById('leadForm');
+      const leadNameInput = document.getElementById('leadName');
+      const leadPhoneInput = document.getElementById('leadPhone');
+      const leadNameErr = document.getElementById('leadNameErr');
+      const leadPhoneErr = document.getElementById('leadPhoneErr');
+
+      function requireLead() {
+        if (rewardState.lead && rewardState.lead.name && rewardState.lead.phone && rewardState.lead.verified) return true;
+        isDrawing = false;
+        lastPoint = null;
+        restorePendingLead();
+        leadDialog.classList.add('open');
+        if (leadStep === 1) setTimeout(() => leadNameInput.focus(), 120);
+        return false;
+      }
+
+      function setInvalid(input, errEl, bad) {
+        input.classList.toggle('invalid', bad);
+        errEl.classList.toggle('show', bad);
+      }
+
+      // Saudi mobile format: 05X XXX XXXX (also accepts +966 / 966 / 5XXXXXXXX)
+      function formatSaudiPhone(raw) {
+        let d = raw.replace(/\D/g, '');
+        if (d.startsWith('00966')) d = d.slice(5);
+        else if (d.startsWith('966')) d = d.slice(3);
+        if (d.startsWith('5')) d = '0' + d;
+        d = d.slice(0, 10);
+        return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ');
+      }
+
+      leadPhoneInput.addEventListener('input', () => {
+        leadPhoneInput.value = formatSaudiPhone(leadPhoneInput.value);
+        setInvalid(leadPhoneInput, leadPhoneErr, false);
+      });
+
+      // ---- WhatsApp OTP (time-based: HHMM + OTP_OFFSET), replied by staff ----
+      const leadStep1 = document.getElementById('leadStep1');
+      const leadStep2 = document.getElementById('leadStep2');
+      const otpInput = document.getElementById('otpInput');
+      const otpErr = document.getElementById('otpErr');
+      let leadStep = 1;
+
+      function otpForDate(date) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: OTP_TIMEZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(date);
+        const hh = Number(parts.find(p => p.type === 'hour').value);
+        const mm = Number(parts.find(p => p.type === 'minute').value);
+        return String(hh * 100 + mm + OTP_OFFSET).padStart(4, '0');
+      }
+
+      function isValidOtp(code) {
+        const now = Date.now();
+        // Accept the current minute's code, the previous OTP_VALID_MINUTES minutes,
+        // and OTP_AHEAD_MINUTES ahead. At 12:41: 1617, 1618, 1619 (now) and 1620.
+        for (let m = -OTP_AHEAD_MINUTES; m <= OTP_VALID_MINUTES; m++) {
+          if (otpForDate(new Date(now - m * 60000)) === code) return true;
+        }
+        return false;
+      }
+
+      // If the customer already entered name & number (and went to WhatsApp), go straight to the code box
+      function restorePendingLead() {
+        if (rewardState.pending && rewardState.pending.name && rewardState.pending.phone) {
+          leadNameInput.value = rewardState.pending.name;
+          leadPhoneInput.value = rewardState.pending.phone;
+          showLeadStep(2);
+        }
+      }
+
+      function showLeadStep(n) {
+        leadStep = n;
+        leadStep1.style.display = n === 1 ? 'block' : 'none';
+        leadStep2.style.display = n === 2 ? 'block' : 'none';
+        if (n === 2) setTimeout(() => otpInput.focus(), 150);
+      }
+
+      function resetLeadSteps() {
+        otpInput.value = '';
+        setInvalid(otpInput, otpErr, false);
+        showLeadStep(1);
+      }
+
+      // Opens WhatsApp with just "OTP" typed in (staff replies with the code).
+      // If the phone blocks the new tab, it opens in this tab; name & number are saved so they come back.
+      function openOtpWhatsApp() {
+        openWhatsApp('OTP');
+      }
+
+      // Opens the regular WhatsApp app (com.whatsapp), never WhatsApp Business,
+      // even when the phone has both installed. Other devices use the normal wa.me link.
+      function openWhatsApp(text) {
+        const webUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        if (/Android/i.test(navigator.userAgent)) {
+          // Android intent pinned to the regular WhatsApp package; falls back to wa.me if not installed
+          window.location.href =
+            `intent://send/?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}` +
+            `#Intent;scheme=whatsapp;package=com.whatsapp;` +
+            `S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+          return;
+        }
+        const w = window.open(webUrl, '_blank');
+        if (!w) window.location.href = webUrl;
+      }
+
+      otpInput.addEventListener('input', () => {
+        otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 4);
+        setInvalid(otpInput, otpErr, false);
+      });
+
+      document.getElementById('otpWaBtn').addEventListener('click', openOtpWhatsApp);
+
+      document.getElementById('otpBackBtn').addEventListener('click', () => {
+        otpInput.value = '';
+        setInvalid(otpInput, otpErr, false);
+        showLeadStep(1);
+      });
+
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Step 1 -> validate name & number, then open WhatsApp with "OTP"
+        if (leadStep === 1) {
+          const name = leadNameInput.value.trim();
+          const digits = leadPhoneInput.value.replace(/\D/g, '');
+          const nameBad = name.length < 2;
+          const phoneBad = !/^05\d{8}$/.test(digits);
+          setInvalid(leadNameInput, leadNameErr, nameBad);
+          setInvalid(leadPhoneInput, leadPhoneErr, phoneBad);
+          if (nameBad || phoneBad) return;
+          // Remember the details, show the code box, then open WhatsApp
+          rewardState.pending = { name, phone: leadPhoneInput.value.trim() };
+          saveState(rewardState);
+          showLeadStep(2);
+          openOtpWhatsApp();
+          return;
+        }
+
+        // Step 2 -> check the 4-digit code from staff, then allow scratching
+        const code = otpInput.value.trim();
+        if (code.length !== 4 || !isValidOtp(code)) {
+          setInvalid(otpInput, otpErr, true);
+          return;
+        }
+
+        const name = leadNameInput.value.trim();
+        const phone = leadPhoneInput.value.trim();
+        rewardState.lead = { name, phone, verified: true };
+        delete rewardState.pending;
+        saveState(rewardState);
+        leadDialog.classList.remove('open');
+        resetLeadSteps();
+        ensureAudio();
+        showToast(`Verified! Thanks ${name.split(' ')[0]}, now scratch the card`);
+      });
+
+      document.getElementById('leadCancelBtn').addEventListener('click', () => {
+        leadDialog.classList.remove('open');
+      });
+
+      canvas.addEventListener('mousedown', (e) => {
+        if (!requireLead()) return;
+        isDrawing = true;
+        lastPoint = getPointerPos(e);
+        scratchAt(lastPoint);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDrawing) return;
+        scratchAt(getPointerPos(e));
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDrawing) {
+          isDrawing = false;
+          lastPoint = null;
+          checkScratchCompletion();
+        }
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (!requireLead()) return;
+        isDrawing = true;
+        lastPoint = getPointerPos(e);
+        scratchAt(lastPoint);
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        scratchAt(getPointerPos(e));
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        if (isDrawing) {
+          isDrawing = false;
+          lastPoint = null;
+          checkScratchCompletion();
+        }
+      });
+
+      // ==========================================
+      // 6. CELEBRATION CONFETTI ENGINE
+      // ==========================================
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function launchConfetti() {
+        const shell = document.querySelector('.app-shell');
+        confettiCanvas.width = shell.clientWidth;
+        confettiCanvas.height = shell.clientHeight;
+
+        const colors = ['#D9232E', '#E5C158', '#16A34A', '#2563EB', '#F59E0B', '#991B1B'];
+        confettiParticles = [];
+
+        for (let i = 0; i < 85; i++) {
+          confettiParticles.push({
+            x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+            y: confettiCanvas.height * 0.55,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 12 - 4,
+            size: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            shape: Math.random() > 0.4 ? 'rect' : 'circle'
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let activeCount = 0;
+
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.34; // Gravity
+          p.vx *= 0.985;
+          p.rotation += p.vRot;
+
+          if (p.y < confettiCanvas.height + 20) {
+            activeCount++;
+            cCtx.save();
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate((p.rotation * Math.PI) / 180);
+            cCtx.fillStyle = p.color;
+            if (p.shape === 'rect') {
+              cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+            } else {
+              cCtx.beginPath();
+              cCtx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
+              cCtx.fill();
+            }
+            cCtx.restore();
+          }
+        });
+
+        if (activeCount > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // ==========================================
+      // 7. MODAL & DIALOG INTERACTIONS
+      // ==========================================
+      function openBottomSheet() {
+        backdrop.classList.add('active');
+        sheet.classList.add('open');
+        if (!rewardState.revealed) {
+          requestAnimationFrame(() => initFoilCanvas());
+        }
+      }
+
+      function closeBottomSheet() {
+        backdrop.classList.remove('active');
+        sheet.classList.remove('open');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      document.getElementById('closeSheetBtn').addEventListener('click', closeBottomSheet);
+      document.getElementById('claimLaterBtn').addEventListener('click', () => {
+        closeBottomSheet();
+        showToast('Saved! Reopen anytime from this page.');
+      });
+      backdrop.addEventListener('click', closeBottomSheet);
+      document.getElementById('reopenSheetBtn').addEventListener('click', openBottomSheet);
+
+      // Business page buttons
+      function openSocial(url, name) {
+        if (!url) { showToast(`${name} link not added yet`); return; }
+        const w = window.open(url, '_blank');
+        if (!w) window.location.href = url;
+      }
+      document.getElementById('socialInstagram').addEventListener('click', () => openSocial(INSTAGRAM_URL, 'Instagram'));
+      document.getElementById('socialTiktok').addEventListener('click', () => openSocial(TIKTOK_URL, 'TikTok'));
+      document.getElementById('socialWhatsapp').addEventListener('click', () => openWhatsApp('Hello'));
+
+
+      // Claim Prize -> Staff Confirmation Dialog
+      const staffDialog = document.getElementById('staffDialog');
+
+      const reviewView = document.getElementById('reviewView');
+      const thanksView = document.getElementById('thanksView');
+      const starBtns = Array.from(document.querySelectorAll('#starRow .star-btn'));
+      let selectedRating = 0;
+      let thanksTimeout = null;
+
+      function showStaffView(which) {
+        reviewView.style.display = which === 'review' ? 'block' : 'none';
+        thanksView.style.display = which === 'thanks' ? 'block' : 'none';
+      }
+
+      function setRating(v) {
+        selectedRating = v;
+        starBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.v) <= v));
+        const lowBox = document.getElementById('lowRatingBox');
+        lowBox.style.display = (v >= 1 && v <= 3) ? 'block' : 'none';
+        if (v === 0) document.getElementById('reviewComment').value = '';
+      }
+
+      function openLink(url) {
+        const w = window.open(url, '_blank');
+        if (!w) window.location.href = url; // popup blocked -> same tab
+      }
+
+      function openStaffDialog() {
+        clearTimeout(thanksTimeout);
+        if (!rewardState.review) {
+          setRating(0);
+          showStaffView('review');
+        } else {
+          showStaffView('thanks');
+        }
+        staffDialog.classList.add('open');
+      }
+
+      claimPrizeBtn.addEventListener('click', openStaffDialog);
+
+      // Tap outside the card to close
+      staffDialog.addEventListener('click', (e) => {
+        if (e.target === staffDialog) {
+          clearTimeout(thanksTimeout);
+          staffDialog.classList.remove('open');
+        }
+      });
+
+      // 4-5 stars -> Google review page opens automatically
+      // 1-3 stars -> comment box appears; WhatsApp opens only after Submit
+      starBtns.forEach(b => b.addEventListener('click', () => {
+        if (rewardState.review) return;
+        const v = Number(b.dataset.v);
+        setRating(v);
+        if (v >= 4) {
+          submitRating(v, '');
+        } else {
+          setTimeout(() => document.getElementById('reviewComment').focus(), 50);
+        }
+      }));
+
+      document.getElementById('submitReviewBtn').addEventListener('click', () => {
+        if (selectedRating < 1 || selectedRating > 3) return;
+        submitRating(selectedRating, document.getElementById('reviewComment').value.trim());
+      });
+
+      function submitRating(rating, comment) {
+        if (rewardState.review) return;
+        const review = { rating, comment: comment || '', at: new Date().toISOString() };
+        rewardState.review = review;
+        saveState(rewardState);
+        syncRewardUI();
+
+        // Keep a permanent log (the card itself resets every 2 minutes)
+        try {
+          const log = JSON.parse(localStorage.getItem('scratch_win_reviews_log') || '[]');
+          log.push({
+            store: storeName,
+            name: rewardState.lead ? rewardState.lead.name : '',
+            phone: rewardState.lead ? rewardState.lead.phone : '',
+            discount: rewardState.discount,
+            code: rewardState.code,
+            rating: review.rating,
+            comment: review.comment,
+            route: review.rating >= 4 ? 'google' : 'whatsapp',
+            at: review.at
+          });
+          localStorage.setItem('scratch_win_reviews_log', JSON.stringify(log));
+        } catch (e) {}
+
+        const thanksTitle = document.getElementById('thanksTitle');
+        const thanksText = document.getElementById('thanksText');
+
+        if (review.rating >= 4) {
+          // Happy customer -> public Google review
+          openLink(GOOGLE_REVIEW_URL);
+          thanksTitle.textContent = 'Thank you!';
+          thanksText.textContent = 'Please share your experience on Google Reviews. It helps us a lot.';
+        } else {
+          // Unhappy customer -> private WhatsApp message to the owner
+          const who = rewardState.lead ? `${rewardState.lead.name} (${rewardState.lead.phone})` : 'A customer';
+          const msg =
+            `Feedback from ${storeName}\n` +
+            `Customer: ${who}\n` +
+            `Rating: ${'⭐'.repeat(review.rating)} (${review.rating}/5)\n` +
+            `Offer: ${rewardState.discount}% OFF (${rewardState.code})\n` +
+            `Comment: ${review.comment || '-'}`;
+          openWhatsApp(msg);
+          thanksTitle.textContent = 'Sorry about that';
+          thanksText.textContent = 'Please press send in WhatsApp so our team receives your feedback. We will make it right.';
+        }
+
+        showStaffView('thanks');
+        thanksTimeout = setTimeout(() => staffDialog.classList.remove('open'), 4500);
+      }
+
+      document.getElementById('skipReviewBtn').addEventListener('click', () => {
+        staffDialog.classList.remove('open');
+      });
+
+      // Handle window resize gracefully if unscratched
+      window.addEventListener('resize', () => {
+        if (!rewardState.revealed && sheet.classList.contains('open')) {
+          initFoilCanvas();
+        }
+      });
+
+      // ==========================================
+      // 8. INITIAL BOOT (SIMULATES QR SCAN POPUP)
+      // ==========================================
+      // ==========================================
+      // 2-MINUTE SESSION TIMER (auto reset for next customer)
+      // ==========================================
+      const timerPill = document.getElementById('timerPill');
+      const timerText = document.getElementById('timerText');
+
+      function formatTime(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function resetForNewScan() {
+        clearTimeout(thanksTimeout);
+        isDrawing = false;
+        lastPoint = null;
+        rewardState = generateNewReward();
+        saveState(rewardState);
+
+        leadNameInput.value = '';
+        leadPhoneInput.value = '';
+        setInvalid(leadNameInput, leadNameErr, false);
+        setInvalid(leadPhoneInput, leadPhoneErr, false);
+        resetLeadSteps();
+        leadDialog.classList.remove('open');
+        staffDialog.classList.remove('open');
+        confettiParticles = [];
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        syncRewardUI();
+        closeBottomSheet();
+        setTimeout(openBottomSheet, 380);
+        showToast('New scratch card ready');
+      }
+
+      function tickTimer() {
+        // Not scratching yet: no timer shown
+        if (!rewardState.startedAt) {
+          timerPill.style.visibility = 'hidden';
+          return;
+        }
+        timerPill.style.visibility = 'visible';
+        const remaining = rewardState.startedAt + SESSION_MS - Date.now();
+        if (remaining <= 0) {
+          resetForNewScan();
+          return tickTimer();
+        }
+        timerText.textContent = formatTime(remaining);
+        timerPill.classList.toggle('low', remaining <= 20000);
+      }
+
+      setInterval(tickTimer, 1000);
+
+      updateStoreLabels();
+      syncRewardUI();
+      tickTimer();
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          openBottomSheet();
+          // Returned from WhatsApp in the same tab: show the code box again
+          if (rewardState.pending && !(rewardState.lead && rewardState.lead.verified)) {
+            restorePendingLead();
+            leadDialog.classList.add('open');
+          }
+        }, 320);
+      });
+    })();
+  </script>
+</body>
+</html>
